@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# JetBrains
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Node (for local bridge experiments)
+node_modules/
+
+# Logs
+*.log
+
+# Temp
+tmp/
+temp/
