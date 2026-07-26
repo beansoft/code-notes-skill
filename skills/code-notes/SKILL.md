@@ -17,20 +17,20 @@ This skill covers all three exposed tools: one read, two writes.
 
 ## Trigger map (English)
 
-| User intent | Tool |
-|-------------|------|
-| "what did I note about X" / "find my note on X" / "did I write down …" / "recall my TODO" | `search_code_notes_title` |
-| "save this as a note" / "remember this" / "add a TODO for X" / "put that in my code notes" | `create_code_note` |
-| "update my note about X" / "edit that snippet I saved" / "replace the body of note <id>" | `update_code_note_content` (usually preceded by a search) |
+| User intent                                                                                | Tool                                                      |
+|--------------------------------------------------------------------------------------------|-----------------------------------------------------------|
+| "what did I note about X" / "find my note on X" / "did I write down …" / "recall my TODO"  | `search_code_notes_title`                                 |
+| "save this as a note" / "remember this" / "add a TODO for X" / "put that in my code notes" | `create_code_note`                                        |
+| "update my note about X" / "edit that snippet I saved" / "replace the body of note <id>"   | `update_code_note_content` (usually preceded by a search) |
 
 ## 触发词对照表 (Chinese)
 
 中文用户的触发短语 → 对应工具：
 
-| 用户意图                                                                                                            | 工具 |
-|---------------------------------------------------------------------------------------------------------------------|------|
-| "找一下我之前关于 X 的笔记" / "查一下我的笔记里有没有 …" / "搜笔记: X" / "我之前记过 X 吗" / "在 Code Notes 里找 X" | `search_code_notes_title` |
-| "把这段记下来" / "保存为笔记" / "记一下: X" / "新建一条笔记" / "添加到我的代码笔记" / "存为草稿" / "加一个待办: X"  | `create_code_note` |
+| 用户意图                                                                                                            | 工具                                                     |
+|---------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------|
+| "找一下我之前关于 X 的笔记" / "查一下我的笔记里有没有 …" / "搜笔记: X" / "我之前记过 X 吗" / "在 Code Notes 里找 X" | `search_code_notes_title`                                |
+| "把这段记下来" / "保存为笔记" / "记一下: X" / "新建一条笔记" / "添加到我的代码笔记" / "存为草稿" / "加一个待办: X"  | `create_code_note`                                       |
 | "更新我那条关于 X 的笔记" / "把这条笔记内容改成 …" / "覆盖笔记 <id> 的正文" / "改一下我之前保存的代码片段"          | `update_code_note_content` (通常先 `search` 再 `update`) |
 
 说明：参数本身是英文键（`q`、`body`、`title`、`parent_id`、`type`、`id`），即便用户用中文提问也按英文键传值；`body` / `title` 内容直接保留用户的中文原文。
@@ -74,10 +74,10 @@ Fast substring search over the user's notes. Backed by `NotesDataService.queryBy
 
 **Parameters**
 
-| Name    | Type   | Default | Notes                                                        |
-|---------|--------|---------|--------------------------------------------------------------|
-| `q`     | string | —       | Search text. Empty / blank fails with `Search text is empty`.|
-| `limit` | int    | 1000    | Max results returned. Server clamps to ≤ 5000.               |
+| Name    | Type   | Default | Notes                                                         |
+|---------|--------|---------|---------------------------------------------------------------|
+| `q`     | string | —       | Search text. Empty / blank fails with `Search text is empty`. |
+| `limit` | int    | 1000    | Max results returned. Server clamps to ≤ 5000.                |
 
 **Returns** `{ items: NoteLeafData[], more: boolean }`. `more: true` means additional matches exist past `limit` — re-issue with a higher `limit` or a tighter `q`.
 
@@ -108,13 +108,13 @@ Create a new note. Body required; title optional (auto-derived when omitted).
 
 **Parameters**
 
-| Name        | Type    | Default    | Notes                                                                              |
-|-------------|---------|------------|------------------------------------------------------------------------------------|
-| `body`      | string  | —          | Note body / code. Required, must be non-blank.                                     |
-| `title`     | string  | —          | When blank / omitted, derived from `body`: whitespace collapsed, trimmed, first 100 chars. |
-| `parent_id` | string  | —          | Destination folder UUID. Omit → Uncategorized root.                                |
-| `type`      | string  | `markdown` | Language tag (`markdown`, `java`, `kotlin`, `json`, ...). Drives syntax highlight. |
-| `todo`      | boolean | `false`    | When `true`, the note is created as a TODO item (`noteKind = todo`). Combine with `done` to set the initial checked state. |
+| Name        | Type    | Default    | Notes                                                                                                                                  |
+|-------------|---------|------------|----------------------------------------------------------------------------------------------------------------------------------------|
+| `body`      | string  | —          | Note body / code. Required, must be non-blank.                                                                                         |
+| `title`     | string  | —          | When blank / omitted, derived from `body`: whitespace collapsed, trimmed, first 100 chars.                                             |
+| `parent_id` | string  | —          | Destination folder UUID. Omit → Uncategorized root.                                                                                    |
+| `type`      | string  | `markdown` | Language tag (`markdown`, `java`, `kotlin`, `json`, ...). Drives syntax highlight.                                                     |
+| `todo`      | boolean | `false`    | When `true`, the note is created as a TODO item (`noteKind = todo`). Combine with `done` to set the initial checked state.             |
 | `done`      | boolean | `false`    | Only meaningful when `todo=true`. `true` → TODO is created already checked; `false`/omitted → unchecked. Ignored when `todo` is false. |
 
 **Returns** the created `NoteLeafData` with its freshly-assigned UUID `id`. Always relay the `id` back so the user (or you, in a follow-up turn) can reference it.
@@ -175,10 +175,10 @@ Overwrite an existing note's body. Identified by UUID.
 
 **Parameters**
 
-| Name   | Type   | Default | Notes                                |
-|--------|--------|---------|--------------------------------------|
-| `id`   | string | —       | UUID of the note to update. Required.|
-| `body` | string | —       | New body. Required, must be non-blank.|
+| Name   | Type   | Default | Notes                                  |
+|--------|--------|---------|----------------------------------------|
+| `id`   | string | —       | UUID of the note to update. Required.  |
+| `body` | string | —       | New body. Required, must be non-blank. |
 
 **Returns** the updated `NoteLeafData`. Fails with `No note found with id ...` if the id doesn't exist.
 
@@ -218,15 +218,15 @@ When relaying tool output to the user:
 
 ## Failure modes
 
-| Error / state | Cause                                                                                          | Action |
-|---------------|------------------------------------------------------------------------------------------------|--------|
-| `Search text is empty` | `q` blank                                                                                      | Ask user for a non-empty term. |
-| `body must not be blank` | create/update with empty body                                                                  | Ask user for content. |
-| `id must not be blank` | update called without id                                                                       | Run `search_code_notes_title` first. |
-| `No note found with id ...` | id doesn't exist                                                                               | The note was deleted, or the id is stale. Re-search. |
-| `limit must be > 0` | `limit ≤ 0` passed                                                                             | Use the default (1000) or a positive number. |
-| Tool name not registered | IDE not running, MCP server plugin off, Code Notes not loaded, plugin not rebuilt after change | Surface exact cause; do not silently fall back to filesystem operations. |
-| Empty `items` + `more: false` | Genuine miss                                                                                   | Suggest shorter / different keyword. |
+| Error / state                 | Cause                                                                                          | Action                                                                   |
+|-------------------------------|------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------|
+| `Search text is empty`        | `q` blank                                                                                      | Ask user for a non-empty term.                                           |
+| `body must not be blank`      | create/update with empty body                                                                  | Ask user for content.                                                    |
+| `id must not be blank`        | update called without id                                                                       | Run `search_code_notes_title` first.                                     |
+| `No note found with id ...`   | id doesn't exist                                                                               | The note was deleted, or the id is stale. Re-search.                     |
+| `limit must be > 0`           | `limit ≤ 0` passed                                                                             | Use the default (1000) or a positive number.                             |
+| Tool name not registered      | IDE not running, MCP server plugin off, Code Notes not loaded, plugin not rebuilt after change | Surface exact cause; do not silently fall back to filesystem operations. |
+| Empty `items` + `more: false` | Genuine miss                                                                                   | Suggest shorter / different keyword.                                     |
 
 ## Out of scope
 

@@ -8,12 +8,12 @@ Estimated time: **5–10 minutes** if your IDE is already 2025.x.
 
 ## Prerequisites
 
-| Requirement | Minimum | Notes |
-|-------------|---------|-------|
-| JetBrains IDE | 2025.2 (build 252+) | IntelliJ IDEA, PyCharm, WebStorm, GoLand, Rider, etc. all supported |
-| JetBrains MCP Server plugin | bundled in 2025.x | Marketplace-installable on older builds |
-| Claude Code | any recent release | Verify with `claude --version` |
-| OS | macOS, Linux, Windows | The MCP bridge is cross-platform |
+| Requirement                 | Minimum               | Notes                                                               |
+|-----------------------------|-----------------------|---------------------------------------------------------------------|
+| JetBrains IDE               | 2025.2 (build 252+)   | IntelliJ IDEA, PyCharm, WebStorm, GoLand, Rider, etc. all supported |
+| JetBrains MCP Server plugin | bundled in 2025.x     | Marketplace-installable on older builds                             |
+| Claude Code                 | any recent release    | Verify with `claude --version`                                      |
+| OS                          | macOS, Linux, Windows | The MCP bridge is cross-platform                                    |
 
 ---
 
@@ -30,16 +30,16 @@ Two options.
 
 ### Option B — from a local ZIP
 
-1. Grab the latest release ZIP from the plugin repo: <https://github.com/beansoft/CodeScratch/releases>.
+1. Grab the latest release ZIP from the plugin repo: <https://plugins.jetbrains.com/plugin/17501-code-notes-symbol-notes-markdown-symbol-preview/versions>.
 2. `Settings` → `Plugins` → gear icon → **Install Plugin from Disk...**.
 3. Select the downloaded ZIP.
 4. Restart the IDE.
 
 ### Verify install
 
-- Open the **iScratch** tool window (bottom of the IDE by default, or `View` → `Tool Windows` → `iScratch`).
+- Open the **Notes** tool window (bottom of the IDE by default, or `View` → `Tool Windows` → `Code Notes`).
 - Create a throwaway note titled `hello` with body `world`.
-- If the note persists after IDE restart, the plugin is working.
+- If the note persists after an IDE restart, the plugin is working.
 
 ---
 
@@ -151,7 +151,8 @@ Then:
 save this as a note titled "install-check": Code Notes MCP wired up on 2026-07-26
 ```
 
-Expected: Claude invokes `mcp__jetbrains__create_code_note(...)` and echoes back the newly assigned UUID. Open the **iScratch** tool window — the note should appear immediately.
+Expected: Claude invokes `mcp__jetbrains__create_code_note(...)` and echoes back the newly assigned UUID.
+Open the **Notes** tool window — the note should appear immediately.
 
 If both work: **install complete.**
 
