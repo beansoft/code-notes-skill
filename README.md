@@ -6,6 +6,8 @@ This repo ships a [Claude Code skill](https://docs.claude.com/en/docs/claude-cod
 
 Once installed, Claude Code understands prompts like:
 
+- *"save the steps in English and Chinese to Code Notes"
+- *"explain the current file and save to Code Notes"
 - *"save this snippet as a note called `oauth refresh quirk`"*
 - *"find my note about the JGit push retry"*
 - *"update the deployment checklist — append the new smoke test step"*
@@ -19,15 +21,10 @@ Once installed, Claude Code understands prompts like:
 
 **Notes tool window inside the IDE**
 
-![Main UI](./screenshots/main-ui.png)
-
 **Live demo (30s)**
 
 ![Notes guide](./screenshots/notes-guide.gif)
 
-**Dark theme + visual markdown editor**
-
-![Dark theme](./screenshots/dark-theme.png)
 
 **Diagrams built in — PlantUML + MindMap**
 
