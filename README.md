@@ -19,19 +19,8 @@ Once installed, Claude Code understands prompts like:
 
 ## Screenshots
 
-**Notes tool window inside the IDE**
-
-**Live demo (30s)**
 
 ![Notes guide](./screenshots/notes-guide.gif)
-
-
-**Diagrams built in — PlantUML + MindMap**
-
-<p float="left">
-  <img src="./screenshots/plantuml.png" width="45%" />
-  <img src="./screenshots/mindmap.png" width="45%" />
-</p>
 
 ---
 
