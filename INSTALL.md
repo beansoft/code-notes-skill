@@ -1,5 +1,7 @@
 # Installation Guide
 
+**English** · [简体中文](./INSTALL.zh-CN.md) · [繁體中文](./INSTALL.zh-TW.md) · [日本語](./INSTALL.ja.md) · [한국어](./INSTALL.ko.md)
+
 End-to-end setup: JetBrains plugin → MCP server → Claude Code bridge → skill drop-in → verification.
 
 Estimated time: **5–10 minutes** if your IDE is already 2025.x.

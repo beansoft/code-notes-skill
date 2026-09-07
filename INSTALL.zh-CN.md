@@ -1,5 +1,7 @@
 # 安装指南
 
+**简体中文** · [English](./INSTALL.md) · [繁體中文](./INSTALL.zh-TW.md) · [日本語](./INSTALL.ja.md) · [한국어](./INSTALL.ko.md)
+
 端到端配置：JetBrains 插件 → MCP server → Claude Code 桥接 → skill 放入 → 验证。
 
 预计用时：**5–10 分钟**（如果 IDE 已是 2025.x）。

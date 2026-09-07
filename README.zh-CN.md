@@ -1,5 +1,7 @@
 # Code Notes Skill for Claude Code
 
+**简体中文** · [English](./README.md) · [繁體中文](./README.zh-TW.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md)
+
 > 在 Claude Code 中直接操作 JetBrains **Code Notes** —— 搜索、创建和更新笔记，无需离开对话。
 
 本仓库提供一个 [Claude Code skill](https://docs.claude.com/en/docs/claude-code/skills)，通过 JetBrains MCP 桥接将笔记操作路由到 [Code Notes (Code Scratch)](https://plugins.jetbrains.com/plugin/13931-json-formatter) IntelliJ 插件。
@@ -55,8 +57,14 @@ Code Notes 插件已经通过 JetBrains MCP server 暴露了 `NotesMcp` 工具�
 code-notes-skill/
 ├── README.md                      # 英文说明
 ├── README.zh-CN.md                # 你在看的这份
+├── README.zh-TW.md                # 繁体中文说明
+├── README.ja.md                   # 日文说明
+├── README.ko.md                   # 韩文说明
 ├── INSTALL.md                     # 英文安装指南
-├── INSTALL.zh-CN.md               # 中文安装指南
+├── INSTALL.zh-CN.md               # 简体中文安装指南
+├── INSTALL.zh-TW.md               # 繁体中文安装指南
+├── INSTALL.ja.md                  # 日文安装指南
+├── INSTALL.ko.md                  # 韩文安装指南
 ├── LICENSE                        # Apache-2.0
 ├── skills/
 │   └── code-notes/

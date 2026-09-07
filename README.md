@@ -1,12 +1,14 @@
 # Code Notes Skill for Claude Code
 
+**English** · [简体中文](./README.zh-CN.md) · [繁體中文](./README.zh-TW.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md)
+
 > Talk to your JetBrains **Code Notes** from Claude Code — search, create, and update notes without leaving the chat.
 
 This repo ships a [Claude Code skill](https://docs.claude.com/en/docs/claude-code/skills) that routes note operations through the JetBrains MCP bridge into the [Code Notes (Code Scratch)](https://plugins.jetbrains.com/plugin/13931-json-formatter) IntelliJ plugin.
 
 Once installed, Claude Code understands prompts like:
 
-- *"save the steps in English and Chinese to Code Notes"
+- *"save the steps in English and Chinese to Code Notes"*
 - *"explain the current file and save to Code Notes"
 - *"save this snippet as a note called `oauth refresh quirk`"*
 - *"find my note about the JGit push retry"*
@@ -54,7 +56,15 @@ Full walkthrough → **[INSTALL.md](./INSTALL.md)**.
 ```
 code-notes-skill/
 ├── README.md                      # you are here
+├── README.zh-CN.md                # Simplified Chinese
+├── README.zh-TW.md                # Traditional Chinese
+├── README.ja.md                   # Japanese
+├── README.ko.md                   # Korean
 ├── INSTALL.md                     # step-by-step setup
+├── INSTALL.zh-CN.md               # setup, Simplified Chinese
+├── INSTALL.zh-TW.md               # setup, Traditional Chinese
+├── INSTALL.ja.md                  # setup, Japanese
+├── INSTALL.ko.md                  # setup, Korean
 ├── LICENSE                        # Apache-2.0
 ├── skills/
 │   └── code-notes/
